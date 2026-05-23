@@ -9,42 +9,51 @@
 
 ```
 QLSV-Python/
+│    .env                               # File lưu trữ biến môi trường ẩn (Cấu hình Mail, Database...)
+│    .gitignore                         # Chỉ định các file/thư mục Git không được đẩy lên GitHub
+│    config.py                          # Lớp cấu hình chính của ứng dụng Flask
+│    README.md                          # Tài liệu hướng dẫn và mô tả dự án
+│    requirements.txt                   # Danh sách thư viện Python cần thiết để chạy dự án
+│    run.py                             # Tệp lệnh khởi chạy ứng dụng (Entry point)
 │
-├── app/                        # Thư mục chính chứa code ứng dụng
-│   ├── __init__.py             # Khởi tạo Flask app, đăng ký blueprint, cấu hình
-│   ├── models.py               # Định nghĩa các model SQLAlchemy
-│   ├── auth/                   # Xác thực người dùng (login, logout, quên mật khẩu)
-│   │   ├── routes.py           # Xử lý route xác thực
-│   │   └── RULE.md             # Quy tắc module auth
-│   ├── classes/                # Quản lý lớp học
-│   │   ├── routes.py           # Route lớp học
-│   │   └── __init__.py         # Khởi tạo module classes
-│   ├── reports/                # Báo cáo, xuất file Excel
-│   │   ├── routes.py           # Route báo cáo
-│   │   ├── __init__.py         # Khởi tạo module reports
-│   │   └── RULE.md             # Quy tắc module reports
-│   ├── rules/                  # Quy tắc, phân quyền, validation
-│   │   ├── permissions.py      # Định nghĩa quyền truy cập
-│   │   └── RULE.md             # Quy tắc module rules
-│   ├── students/               # Quản lý sinh viên
-│   │   ├── routes.py           # Route sinh viên
-│   │   ├── __init__.py         # Khởi tạo module students
-│   │   └── RULE.md             # Quy tắc module students
-│   └── teachers/               # Quản lý giáo viên
-│       ├── routes.py           # Route giáo viên
-│       ├── __init__.py         # Khởi tạo module teachers
-│       └── RULE.md             # Quy tắc module teachers
-├── config.py                   # File cấu hình Flask (DB URI, secret key, ...)
-├── run.py                      # Entry point khởi động app Flask
-├── requirements.txt            # Danh sách thư viện Python cần cài
-├── instance/
-│   └── students.db             # File SQLite database
-├── migrations/                 # Quản lý migration cho database
-│   ├── env.py                  # Script môi trường Alembic
-│   ├── alembic.ini             # Cấu hình Alembic
-│   ├── script.py.mako          # Template script migration
-│   └── versions/               # Các file migration
-└── .gitignore                  # File/thư mục bị git bỏ qua
+├─── app                                # Thư mục mã nguồn chính của ứng dụng
+│   │    models.py                      # Định nghĩa các Model database (User, Class, Subject, Score)
+│   │    init.py                    # Khởi tạo Flask App, SQLAlchemy, Mail và đăng ký Blueprint
+│   │
+│   ├─── auth                           # Module quản lý Xác thực & Phân quyền người dùng
+│   │        routes.py                  # Xử lý API đăng nhập, đăng xuất, quên mật khẩu
+│   │
+│   ├─── classes                        # Module quản lý Lớp học
+│   │        routes.py                  # Xử lý các nghiệp vụ liên quan đến lớp học
+│   │        init.py                # Khởi tạo cấu trúc Blueprint cục bộ của module classes
+│   │
+│   ├─── reports                        # Module quản lý Báo cáo & Thống kê
+│   │        routes.py                  # Xử lý logic xuất tệp tin Excel báo cáo điểm số
+│   │        init.py                # Khởi tạo cấu trúc Blueprint cục bộ của module reports
+│   │
+│   ├─── rules                          # Module thiết lập quy tắc validation và kiểm tra quyền
+│   │        permissions.py             # Định nghĩa các Decorator phân quyền (Admin/Teacher/Student)
+│   │
+│   ├─── students                       # Module quản lý Sinh viên
+│   │        routes.py                  # Xử lý hồ sơ, danh sách sinh viên và API thống kê dữ liệu
+│   │        init.py                # Khởi tạo cấu trúc Blueprint cục bộ của module students
+│   │
+│   └─── teachers                       # Module quản lý Giảng viên
+│            routes.py                  # Xử lý nghiệp vụ phân lớp, nhập điểm quá trình, cuối kỳ
+│            init.py                # Khởi tạo cấu trúc Blueprint cục bộ của module teachers
+│
+├─── instance                           # Thư mục chứa cơ sở dữ liệu cục bộ
+│        students.db                    # File cơ sở dữ liệu SQLite thực tế của dự án
+│        students.db-shm                # Tệp bộ nhớ chia sẻ tạm thời của SQLite
+│        students.db-wal                # Tệp nhật ký ghi trước (Write-Ahead Log) của SQLite
+│
+└─── migrations                         # Thư mục quản lý lịch sử cập nhật database (Flask-Migrate)
+│        alembic.ini                    # File cấu hình thư viện quản lý phiên bản Alembic
+│        env.py                         # File môi trường cấu hình kết nối database để migrate
+│        README                         # Hướng dẫn sử dụng thư mục migrations
+│        script.py.mako                 # Tệp mẫu để tự động sinh file migration mới
+│
+└─── versions                       # Thư mục lưu lịch sử các phiên bản database thay đổi
 ```
 
 ---
